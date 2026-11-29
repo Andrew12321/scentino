@@ -72,7 +72,7 @@
               <a href="colectie.html#iarna">Toamnă și iarnă<span>Vanilie, ambră, lemn, tutun</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="colectie.html">
-              <div class="panel"><img class="frame__img" src="img/own/capac-lemn.jpg" alt="Capacul de lemn al flaconului de 50 ml" loading="lazy" data-source="client" data-subject="wooden cap"></div>
+              <div class="panel"><img class="frame__img" src="img/p/tom-ford-tobacco-vanille-s.jpg" alt="Flaconul Scentino inspirat de Tobacco Vanille, cu vanilie și scorțișoară" loading="lazy" data-source="client" data-subject="a Scentino bottle with its ingredients"></div>
               <span class="t-card">Toate cele 82 de arome</span>
               <span class="t-small muted">În 30 ml, 50 ml și ulei de 6 ml</span>
             </a>
@@ -94,7 +94,7 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--product hero--3d" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
@@ -103,8 +103,27 @@
         </div>
         <div class="btn-row"><a class="btn btn--primary" href="colectie.html">Comandă parfumul</a><a class="btn btn--secondary" href="#ghid">Găsește aroma ta</a></div>
       </div>
-      <div class="hero__stage">
-        <img src="img/own/hero-trei-flacoane.jpg" alt="Uleiul de 6 ml, flaconul de 30 ml cu capac negru și cel de 50 ml cu capac de lemn, unul lângă altul" fetchpriority="high" data-source="client" data-subject="the three bottles" style="--ly-pos: 50% 45%">
+      <div class="hero__stage hero__stage--3d">
+        <div class="float-ing" aria-hidden="true">
+          <img src="img/ing/vanilla.png" alt="" style="--x:8%;--y:18%;--w:15%;--r:-18deg" data-depth="0.35">
+          <img src="img/ing/rose.png" alt="" style="--x:74%;--y:8%;--w:14%;--r:10deg" data-depth="0.6">
+          <img src="img/ing/bergamot.png" alt="" style="--x:16%;--y:62%;--w:11%;--r:0deg" data-depth="0.8">
+          <img src="img/ing/cinnamon.png" alt="" style="--x:80%;--y:58%;--w:13%;--r:24deg" data-depth="0.45">
+          <img src="img/ing/jasmine.png" alt="" style="--x:30%;--y:4%;--w:9%;--r:-8deg" data-depth="0.25">
+          <img src="img/ing/pinkpepper.png" alt="" style="--x:64%;--y:72%;--w:9%;--r:0deg" data-depth="0.9">
+        </div>
+        <div class="bottle3d" id="hero-bottle" data-bottle3d data-scroll-spin data-size="50" data-cap="wood" data-code="H370">
+          <img class="bottle3d__fallback" src="img/own/hero-studio.jpg" alt="Flacoanele Scentino: ulei de 6 ml, 30 ml cu capac negru și 50 ml cu capac de lemn" fetchpriority="high" data-source="client" data-subject="the three Scentino bottles">
+        </div>
+        <div class="bottle3d__ui" data-bottle-for="hero-bottle">
+          <p class="bottle3d__hint"><span class="bottle3d__hand" aria-hidden="true"></span>Trage de flacon ca să-l rotești</p>
+          <div class="seg" role="group" aria-label="Alege flaconul">
+            <button type="button" data-bottle-set="size=50;cap=wood" aria-pressed="true">50 ml, lemn</button>
+            <button type="button" data-bottle-set="size=50;cap=white" aria-pressed="false">50 ml, alb</button>
+            <button type="button" data-bottle-set="size=30;cap=black" aria-pressed="false">30 ml</button>
+            <button type="button" data-bottle-set="size=oil" aria-pressed="false">Ulei 6 ml</button>
+          </div>
+        </div>
       </div>
     </div></div>
   </section>
@@ -116,22 +135,22 @@
         <a class="link" href="colectie.html">Vezi toate cele 82</a>
       </div>
       <div class="grid"><a class="tile perfume span-3" href="parfum/tom-ford-tobacco-vanille.html" data-sex="el" data-season="toamna iarna" data-family="dulce lemnos condimentat" data-search="tom ford tobacco vanille vanilla smoke h370">
-  <div class="tile__media"><img src="img/orig/81f3jbpjWM2IKkXeeR3rqhpWU.jpg" alt="Flaconul original Tom Ford Tobacco Vanille" width="375" height="500" loading="lazy" decoding="async" data-source="reference" data-subject="the original perfume this scent is inspired by"><span class="tile__badge is-in">În stoc</span></div>
+  <div class="tile__media"><img src="img/p/tom-ford-tobacco-vanille-s.jpg" alt="Flaconul Scentino Vanilla Smoke, cu ingredientele aromei" width="480" height="600" loading="lazy" decoding="async" data-source="client" data-subject="the Scentino bottle with this scent's ingredients"><span class="tile__badge is-in">În stoc</span><span class="tile__orig" title="Originalul: Tom Ford Tobacco Vanille"><img src="img/orig/81f3jbpjWM2IKkXeeR3rqhpWU.jpg" alt="" width="60" height="80" loading="lazy" data-source="reference" data-subject="the original perfume this scent is inspired by"></span><span class="tile__notes">frunze de tutun, note condimentate · vanilie, cacao, fasole tonka, floare de tutun</span></div>
   <div class="tile__head"><p class="tile__name">Vanilla Smoke</p><span class="tile__price">de la 600 lei</span></div>
   <p class="tile__facts">Inspirat de Tom Ford Tobacco Vanille · cod H370</p>
 </a>
 <a class="tile perfume span-3" href="parfum/maison-francis-kurkdjian-baccarat-rouge-540.html" data-sex="unisex" data-season="primavara vara toamna iarna" data-family="floral lemnos condimentat" data-search="maison francis kurkdjian baccarat rouge 540 dominique u30">
-  <div class="tile__media"><img src="img/orig/13Xw0kMg3Dh7mWuqEbWuMu5kQ.jpg" alt="Flaconul original Maison Francis Kurkdjian Baccarat Rouge 540" width="375" height="500" loading="lazy" decoding="async" data-source="reference" data-subject="the original perfume this scent is inspired by"><span class="tile__badge is-in">În stoc</span></div>
+  <div class="tile__media"><img src="img/p/maison-francis-kurkdjian-baccarat-rouge-540-s.jpg" alt="Flaconul Scentino Dominique, cu ingredientele aromei" width="480" height="600" loading="lazy" decoding="async" data-source="client" data-subject="the Scentino bottle with this scent's ingredients"><span class="tile__badge is-in">În stoc</span><span class="tile__orig" title="Originalul: Maison Francis Kurkdjian Baccarat Rouge 540"><img src="img/orig/13Xw0kMg3Dh7mWuqEbWuMu5kQ.jpg" alt="" width="60" height="80" loading="lazy" data-source="reference" data-subject="the original perfume this scent is inspired by"></span><span class="tile__notes">șofran, iasomie · lemn de chihlimbar, ambră</span></div>
   <div class="tile__head"><p class="tile__name">Dominique</p><span class="tile__price">de la 600 lei</span></div>
   <p class="tile__facts">Inspirat de Maison Francis Kurkdjian Baccarat Rouge 540 · cod U30</p>
 </a>
 <a class="tile perfume span-3" href="parfum/parfums-de-marly-delina.html" data-sex="ea" data-season="primavara vara toamna" data-family="citric floral dulce lemnos condimentat" data-search="parfums de marly delina burst of blooms d550">
-  <div class="tile__media"><img src="img/orig/Md1N7zWWSX9u2lEr9Acr1HxA9WA.jpg" alt="Flaconul original Parfums de Marly Delina" width="375" height="500" loading="lazy" decoding="async" data-source="reference" data-subject="the original perfume this scent is inspired by"><span class="tile__badge is-in">În stoc</span></div>
+  <div class="tile__media"><img src="img/p/parfums-de-marly-delina-s.jpg" alt="Flaconul Scentino Burst of Blooms, cu ingredientele aromei" width="480" height="600" loading="lazy" decoding="async" data-source="client" data-subject="the Scentino bottle with this scent's ingredients"><span class="tile__badge is-in">În stoc</span><span class="tile__orig" title="Originalul: Parfums de Marly Delina"><img src="img/orig/Md1N7zWWSX9u2lEr9Acr1HxA9WA.jpg" alt="" width="60" height="80" loading="lazy" data-source="reference" data-subject="the original perfume this scent is inspired by"></span><span class="tile__notes">litchi, rubarbă, bergamotă, nucșoară, coacăze negre · trandafir turcesc, bujor, mosc, vanilie</span></div>
   <div class="tile__head"><p class="tile__name">Burst of Blooms</p><span class="tile__price">de la 600 lei</span></div>
   <p class="tile__facts">Inspirat de Parfums de Marly Delina · cod D550</p>
 </a>
 <a class="tile perfume span-3" href="parfum/creed-aventus.html" data-sex="el" data-season="primavara vara" data-family="citric floral lemnos condimentat" data-search="creed aventus harmonious blend h131">
-  <div class="tile__media"><img src="img/orig/RNwOhedrT1w5UbIUaVzOUSlPSrw.jpg" alt="Flaconul original Creed Aventus" width="375" height="500" loading="lazy" decoding="async" data-source="reference" data-subject="the original perfume this scent is inspired by"><span class="tile__badge is-in">În stoc</span></div>
+  <div class="tile__media"><img src="img/p/creed-aventus-s.jpg" alt="Flaconul Scentino Harmonious Blend, cu ingredientele aromei" width="480" height="600" loading="lazy" decoding="async" data-source="client" data-subject="the Scentino bottle with this scent's ingredients"><span class="tile__badge is-in">În stoc</span><span class="tile__orig" title="Originalul: Creed Aventus"><img src="img/orig/RNwOhedrT1w5UbIUaVzOUSlPSrw.jpg" alt="" width="60" height="80" loading="lazy" data-source="reference" data-subject="the original perfume this scent is inspired by"></span><span class="tile__notes">bergamotă, măr, coacăze negre, lămâie, piper roz · ananas, patchouli, iasomie</span></div>
   <div class="tile__head"><p class="tile__name">Harmonious Blend</p><span class="tile__price">de la 600 lei</span></div>
   <p class="tile__facts">Inspirat de Creed Aventus · cod H131</p>
 </a></div>
@@ -151,12 +170,12 @@
             <div class="chips"><label class="chip"><input type="checkbox" name="family" value="citric"><span>Proaspăt și citric</span></label><label class="chip"><input type="checkbox" name="family" value="floral"><span>Floral</span></label><label class="chip"><input type="checkbox" name="family" value="dulce"><span>Dulce și vanilat</span></label><label class="chip"><input type="checkbox" name="family" value="lemnos"><span>Lemnos</span></label><label class="chip"><input type="checkbox" name="family" value="condimentat"><span>Condimentat și ambrat</span></label></div></fieldset>
         </form>
         <div class="finder__out span-7 start-6" aria-live="polite">
-          <ul class="finder__rows"><li><a class="finder__row" href="parfum/xerjoff-erba-gold.html"><img src="img/orig/tw1wl0DNiZBzYZJleN9NQinU.jpg" alt="Flaconul original Xerjoff Erba Gold" width="60" height="80" loading="lazy" data-source="reference" data-subject="the original perfume this scent is inspired by"><span class="finder__name"><span class="rows__name">Yellow Shine</span><span class="finder__insp">Inspirat de Xerjoff Erba Gold · În stoc</span></span><span class="rows__value">de la 600 lei</span></a></li>
-<li><a class="finder__row" href="parfum/by-kilian-angels-share.html"><img src="img/orig/pERI9ipjLqjZG5KanLdgyAcgg.jpg" alt="Flaconul original By Kilian Angels’ Share" width="60" height="80" loading="lazy" data-source="reference" data-subject="the original perfume this scent is inspired by"><span class="finder__name"><span class="rows__name">Angelic</span><span class="finder__insp">Inspirat de By Kilian Angels’ Share</span></span><span class="rows__value">de la 600 lei</span></a></li>
-<li><a class="finder__row" href="parfum/parfums-de-marly-layton.html"><img src="img/orig/PnAtWBLfRujCZCL3uh0ysnhTI.jpg" alt="Flaconul original Parfums de Marly Layton" width="60" height="80" loading="lazy" data-source="reference" data-subject="the original perfume this scent is inspired by"><span class="finder__name"><span class="rows__name">Velor</span><span class="finder__insp">Inspirat de Parfums de Marly Layton · În stoc</span></span><span class="rows__value">de la 600 lei</span></a></li>
-<li><a class="finder__row" href="parfum/prada-paradoxe.html"><img src="img/orig/F2wMcyMifZZnttzcJBYtdeEadvE.jpg" alt="Flaconul original Prada Paradoxe" width="60" height="80" loading="lazy" data-source="reference" data-subject="the original perfume this scent is inspired by"><span class="finder__name"><span class="rows__name">Maddox</span><span class="finder__insp">Inspirat de Prada Paradoxe · În stoc</span></span><span class="rows__value">de la 600 lei</span></a></li>
-<li><a class="finder__row" href="parfum/tom-ford-ombre-leather.html"><img src="img/orig/pp5yPhSExxDEUds5mZyCoitgM.jpg" alt="Flaconul original Tom Ford Ombré Leather" width="60" height="80" loading="lazy" data-source="reference" data-subject="the original perfume this scent is inspired by"><span class="finder__name"><span class="rows__name">Brown Leather</span><span class="finder__insp">Inspirat de Tom Ford Ombré Leather</span></span><span class="rows__value">de la 600 lei</span></a></li>
-<li><a class="finder__row" href="parfum/by-kilian-good-girl-gone-bad.html"><img src="img/orig/xCw9LBbNs4siiZf6xfIfX8rPM.jpg" alt="Flaconul original By Kilian Good Girl Gone Bad" width="60" height="80" loading="lazy" data-source="reference" data-subject="the original perfume this scent is inspired by"><span class="finder__name"><span class="rows__name">Twisted</span><span class="finder__insp">Inspirat de By Kilian Good Girl Gone Bad · În stoc</span></span><span class="rows__value">de la 600 lei</span></a></li></ul>
+          <ul class="finder__rows"><li><a class="finder__row" href="parfum/xerjoff-erba-gold.html"><img src="img/p/xerjoff-erba-gold-s.jpg" alt="Flaconul Scentino Yellow Shine" width="60" height="75" loading="lazy" data-source="client" data-subject="the Scentino bottle with this scent's ingredients"><span class="finder__name"><span class="rows__name">Yellow Shine</span><span class="finder__insp">Inspirat de Xerjoff Erba Gold · În stoc</span></span><span class="rows__value">de la 600 lei</span></a></li>
+<li><a class="finder__row" href="parfum/by-kilian-angels-share.html"><img src="img/p/by-kilian-angels-share-s.jpg" alt="Flaconul Scentino Angelic" width="60" height="75" loading="lazy" data-source="client" data-subject="the Scentino bottle with this scent's ingredients"><span class="finder__name"><span class="rows__name">Angelic</span><span class="finder__insp">Inspirat de By Kilian Angels’ Share</span></span><span class="rows__value">de la 600 lei</span></a></li>
+<li><a class="finder__row" href="parfum/parfums-de-marly-layton.html"><img src="img/p/parfums-de-marly-layton-s.jpg" alt="Flaconul Scentino Velor" width="60" height="75" loading="lazy" data-source="client" data-subject="the Scentino bottle with this scent's ingredients"><span class="finder__name"><span class="rows__name">Velor</span><span class="finder__insp">Inspirat de Parfums de Marly Layton · În stoc</span></span><span class="rows__value">de la 600 lei</span></a></li>
+<li><a class="finder__row" href="parfum/prada-paradoxe.html"><img src="img/p/prada-paradoxe-s.jpg" alt="Flaconul Scentino Maddox" width="60" height="75" loading="lazy" data-source="client" data-subject="the Scentino bottle with this scent's ingredients"><span class="finder__name"><span class="rows__name">Maddox</span><span class="finder__insp">Inspirat de Prada Paradoxe · În stoc</span></span><span class="rows__value">de la 600 lei</span></a></li>
+<li><a class="finder__row" href="parfum/tom-ford-ombre-leather.html"><img src="img/p/tom-ford-ombre-leather-s.jpg" alt="Flaconul Scentino Brown Leather" width="60" height="75" loading="lazy" data-source="client" data-subject="the Scentino bottle with this scent's ingredients"><span class="finder__name"><span class="rows__name">Brown Leather</span><span class="finder__insp">Inspirat de Tom Ford Ombré Leather</span></span><span class="rows__value">de la 600 lei</span></a></li>
+<li><a class="finder__row" href="parfum/by-kilian-good-girl-gone-bad.html"><img src="img/p/by-kilian-good-girl-gone-bad-s.jpg" alt="Flaconul Scentino Twisted" width="60" height="75" loading="lazy" data-source="client" data-subject="the Scentino bottle with this scent's ingredients"><span class="finder__name"><span class="rows__name">Twisted</span><span class="finder__insp">Inspirat de By Kilian Good Girl Gone Bad · În stoc</span></span><span class="rows__value">de la 600 lei</span></a></li></ul>
           <a class="link" href="colectie.html">Toate aromele, cu filtre</a>
         </div>
       </div>
@@ -168,17 +187,17 @@
       <div class="mo-ph__head"><h2 id="note-h">Notele parfumului, de la vârf la bază</h2><p>Fiecare aromă din colecție are trei rânduri de note. La fiecare parfum le găsești scrise în ordinea în care le simți.</p></div>
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f24495868.jpg" alt="O bergamotă tăiată în jumătate, printre frunze" loading="lazy" decoding="async" data-source="stand-in" data-subject="bergamot, a top note" width="1280" height="962"></figure>
+          <figure class="mo-ph__pic"><img src="img/own/note-top.jpg" alt="Bergamotă, lămâi și mandarine, notele de vârf" loading="lazy" decoding="async" data-source="client" data-subject="top notes: bergamot, lemon, mandarin" width="1280" height="960"></figure>
           <h3>Vârful parfumului, primele minute</h3>
           <p>Citricele și condimentele ușoare, ca bergamota din Aventus sau Erba Gold. Se simt primele și se duc cel mai repede.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f55277899.jpg" alt="Petale și boboci de trandafir uscați într-un bol alb" loading="lazy" decoding="async" data-source="stand-in" data-subject="rose, a heart note" width="1280" height="921"></figure>
+          <figure class="mo-ph__pic"><img src="img/own/note-heart.jpg" alt="Trandafir, iasomie și bujor, notele de inimă" loading="lazy" decoding="async" data-source="client" data-subject="heart notes: rose, jasmine, peony" width="1280" height="960"></figure>
           <h3>Inima parfumului, câteva ore</h3>
           <p>Florile și condimentele calde: trandafirul din Delina, iasomia din Baccarat Rouge 540. Ele dau caracterul parfumului.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f2684244.jpg" alt="Boabe de fasole tonka vărsate dintr-un borcan pe o masă de lemn" loading="lazy" decoding="async" data-source="stand-in" data-subject="tonka beans, a base note" width="1280" height="853"></figure>
+          <figure class="mo-ph__pic"><img src="img/own/note-base.jpg" alt="Păstăi de vanilie, fasole tonka și rășină de tămâie, notele de bază" loading="lazy" decoding="async" data-source="client" data-subject="base notes: vanilla, tonka, frankincense" width="1280" height="960"></figure>
           <h3>Baza parfumului, până seara</h3>
           <p>Vanilia, fasolea tonka, ambra și lemnul. Rămân cel mai mult pe piele și pe haine, ca în Tobacco Vanille.</p>
         </li>
@@ -192,9 +211,9 @@
         <div><h2 id="flacoane-h">Parfumul tău, în trei flacoane</h2><p>Aceeași esență în toate trei. Prețul depinde de parfumul original, de aceea scriem „de la”.</p></div>
       </div>
       <div class="grid">
-        <div class="tile span-4"><div class="tile__media"><img src="img/own/flacon-30ml.jpg" alt="Flaconul de 30 ml cu capac negru" loading="lazy" decoding="async" data-source="client" data-subject="30 ml bottle"></div><div class="tile__head"><h3>Parfum 30 ml</h3><span class="tile__price">de la 500 lei</span></div><p class="tile__facts">Spray, încape în geantă</p></div>
-        <div class="tile span-4"><div class="tile__media"><img src="img/own/flacon-50ml.jpg" alt="Flaconul de 50 ml cu capac de lemn" loading="lazy" decoding="async" data-source="client" data-subject="50 ml bottle"></div><div class="tile__head"><h3>Parfum 50 ml</h3><span class="tile__price">de la 600 lei</span></div><p class="tile__facts">Spray, cel mai ales flacon</p></div>
-        <div class="tile span-4"><div class="tile__media"><img src="img/own/ulei-6ml.jpg" alt="Două flacoane de ulei de 6 ml cu capac auriu" loading="lazy" decoding="async" data-source="client" data-subject="6 ml oil"></div><div class="tile__head"><h3>Ulei 6 ml</h3><span class="tile__price">350 lei</span></div><p class="tile__facts">Cu roll-on, același preț la orice aromă</p></div>
+        <div class="tile span-4"><div class="tile__media"><img src="img/own/flacon-30ml.jpg" alt="Flaconul Scentino de 30 ml cu capac negru" loading="lazy" decoding="async" data-source="client" data-subject="30 ml bottle"></div><div class="tile__head"><h3>Parfum 30 ml</h3><span class="tile__price">de la 500 lei</span></div><p class="tile__facts">Spray, încape în geantă</p></div>
+        <div class="tile span-4"><div class="tile__media"><img src="img/own/flacon-50ml.jpg" alt="Flaconul Scentino de 50 ml cu capac de lemn" loading="lazy" decoding="async" data-source="client" data-subject="50 ml bottle"></div><div class="tile__head"><h3>Parfum 50 ml</h3><span class="tile__price">de la 600 lei</span></div><p class="tile__facts">Spray, cel mai ales flacon</p></div>
+        <div class="tile span-4"><div class="tile__media"><img src="img/own/ulei-6ml.jpg" alt="Două flacoane de ulei Scentino de 6 ml" loading="lazy" decoding="async" data-source="client" data-subject="6 ml oil"></div><div class="tile__head"><h3>Ulei 6 ml</h3><span class="tile__price">350 lei</span></div><p class="tile__facts">Cu roll-on, același preț la orice aromă</p></div>
       </div>
     </div>
   </section>
@@ -215,7 +234,7 @@
           <li><span class="step-num">2</span><div><h3>Lași numele, telefonul și adresa</h3><p>Fără cont și fără plată pe site. Comanda ajunge direct la noi.</p></div></li>
           <li><span class="step-num">3</span><div><h3>Te sunăm, apoi primești parfumul</h3><p>Stabilim împreună livrarea. Aromele „la comandă” le aducem special, iar termenul ți-l spunem la telefon.</p></div></li>
         </ol>
-        <figure class="frame frame--photo span-7 start-6 cum__pic"><img class="frame__img" src="img/own/in-mana.jpg" alt="Flaconul de 50 ml ținut în palmă" loading="lazy" decoding="async" data-source="client" data-subject="bottle in hand"></figure>
+        <figure class="frame frame--photo span-7 start-6 cum__pic"><img class="frame__img" src="img/p/by-kilian-angels-share.jpg" alt="Flaconul Scentino inspirat de Angels&#x27; Share, cu scorțișoară și fasole tonka" loading="lazy" decoding="async" data-source="client" data-subject="a Scentino bottle with its ingredients"></figure>
       </div>
     </div>
   </section>
@@ -249,7 +268,7 @@
         <div><h2 id="close-h">Alege-ți parfumul de azi</h2><p class="t-lead">82 de arome, de la 500 lei. Comenzi și la 068 684 599.</p></div>
         <a class="btn btn--primary" href="colectie.html">Comandă parfumul<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><img src="img/own/trei-flacoane-unghi.jpg" alt="Cele trei flacoane văzute din lateral" loading="lazy" decoding="async" data-source="client" data-subject="the three bottles"></div>
+      <div class="close__media"><img src="img/own/hero-studio.jpg" alt="Uleiul de 6 ml, flaconul de 30 ml și cel de 50 ml cu eticheta Scentino" loading="lazy" decoding="async" data-source="client" data-subject="the Scentino bottles"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -265,7 +284,7 @@
       <div class="footer__legal">
         <span>&copy; 2026 Scentino</span>
         <div class="socials"></div>
-        <a class="credits" href="credits.html">Fotografii via Wikimedia Commons</a>
+        <a class="credits" href="credits.html">Fotografii: flacoanele Scentino; ingredientele via Wikimedia Commons</a>
       </div>
     </div>
   </div>

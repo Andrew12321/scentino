@@ -6,8 +6,8 @@
 .cart-count.has-items { background: var(--action); color: var(--p-action-ink); }
 
 /* tiles of perfumes: the original's photograph, the stock badge on it */
-.perfume .tile__media { --tile-ratio: 4 / 5; background: #fff; }
-.perfume .tile__media > img { object-fit: contain; padding: 8%; }
+.perfume .tile__media { --tile-ratio: 4 / 5; background: #2a2420; padding: 0; }
+.perfume .tile__media > img:first-child { object-fit: cover; padding: 0; }
 .tile__badge { position: absolute; left: var(--s-3); top: var(--s-3); padding: 4px 10px; border-radius: 999px;
   background: var(--bg); font-size: 13px; font-weight: 500; color: var(--muted); }
 .tile__badge.is-in { color: #2f6b4f; }
@@ -60,7 +60,7 @@ legend.t-label { padding: 0; margin-bottom: var(--s-3); color: var(--muted); }
 /* perfume page */
 .crumbs { margin-bottom: var(--s-6); color: var(--muted); }
 .crumbs a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
-.perfume__pic { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.perfume__pic { display: block; }
 .perfume__orig, .perfume__ours { aspect-ratio: 4 / 5; border-radius: var(--r-lg); overflow: clip; background: #fff; }
 .perfume__orig img { width: 100%; height: 100%; object-fit: contain; padding: 8%; }
 .perfume__ours img { width: 100%; height: 100%; object-fit: cover; }
@@ -149,3 +149,78 @@ legend.t-label { padding: 0; margin-bottom: var(--s-3); color: var(--muted); }
 /* the finder lists six matches on a phone (a full second screen), four beside the form on wider screens */
 @media (min-width: 640px) { .finder__rows > li:nth-child(n+5) { display: none; } }
 @media (max-width: 639px) { .faq__pic { aspect-ratio: 3 / 4; } }
+
+/* ===== v2: 3D hero, floating ingredients, reveals, hover ===== */
+.hero--3d .hero__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--s-7, 48px); }
+.hero--3d .hero__head { display: flex; flex-direction: column; gap: var(--s-6, 32px); }
+.hero.hero--3d .hero__head > .btn-row { justify-content: flex-start; align-self: flex-start; margin: 0; }
+.hero__stage--3d { position: relative; height: min(76svh, 720px); margin: 0; overflow: hidden; border-radius: var(--r-lg, 20px);
+  background: radial-gradient(ellipse 60% 70% at 50% 42%, #fbf6ec 0%, #ece2d0 48%, #d9ccb6 100%); }
+.hero__stage--3d::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(transparent, rgb(120 98 70 / .16)); pointer-events: none; }
+.bottle3d { position: absolute; inset: 0; z-index: 2; touch-action: pan-y; }
+.bottle3d canvas { display: block; width: 100%; height: 100%; cursor: grab; outline: none; }
+.bottle3d.is-grabbed canvas { cursor: grabbing; }
+.bottle3d__fallback { width: 100%; height: 100%; object-fit: cover; }
+.bottle3d.is-3d .bottle3d__fallback { display: none; }
+.float-ing { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.float-ing img { position: absolute; left: var(--x); top: var(--y); width: var(--w); max-width: 190px; min-width: 64px; height: auto;
+  transform: translate3d(var(--mx, 0px), calc(var(--py, 0px) + var(--my, 0px)), 0) rotate(var(--r));
+  filter: drop-shadow(0 18px 22px rgb(60 40 20 / .22)); animation: bob 7s ease-in-out infinite alternate; will-change: transform; }
+.float-ing img:nth-child(2n) { animation-duration: 9s; animation-delay: -3s; }
+.float-ing img:nth-child(3n) { animation-duration: 11s; animation-delay: -5s; }
+@keyframes bob { from { translate: 0 -8px; } to { translate: 0 10px; } }
+.bottle3d__ui { position: absolute; z-index: 3; left: 0; right: 0; bottom: var(--s-5); display: grid; justify-items: center; gap: var(--s-3); pointer-events: none; }
+.bottle3d__ui > * { pointer-events: auto; }
+.bottle3d__hint { display: inline-flex; align-items: center; gap: var(--s-2); margin: 0; font-size: 14px; color: var(--ink); opacity: .8; }
+.bottle3d__hand { width: 22px; height: 22px; border-radius: 50%; border: 2px solid currentColor; position: relative; animation: swipe 2.4s ease-in-out infinite; }
+.bottle3d__hand::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: currentColor; }
+@keyframes swipe { 0%, 100% { transform: translateX(-10px); } 50% { transform: translateX(10px); } }
+.seg { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgb(255 255 255 / .72); backdrop-filter: blur(10px); box-shadow: 0 8px 30px -12px rgb(40 30 20 / .35); }
+.seg button { border: 0; background: none; font: inherit; font-size: 14px; padding: 9px 16px; min-height: 40px; border-radius: 999px; color: var(--ink); cursor: pointer; transition: background var(--dur, .2s) var(--ease, ease), color var(--dur, .2s) var(--ease, ease), transform .15s ease; }
+.seg button:hover { background: rgb(21 34 56 / .08); }
+.seg button:active { transform: scale(.96); }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 639px) {
+  .hero--3d .hero__in { grid-template-columns: 1fr; gap: var(--s-5); }
+  .hero__stage--3d { height: 500px; margin-inline: calc(var(--gut, 24px) * -1); border-radius: 0; }
+  .float-ing img { min-width: 54px; }
+  .seg button { padding: 8px 11px; font-size: 13px; }
+}
+
+/* tiles: the Scentino bottle with its ingredients; on hover the notes rise and the picture zooms */
+.tile__media { position: relative; overflow: hidden; }
+.tile__media > img:first-child { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 900ms var(--ease, cubic-bezier(.2,.7,.2,1)); }
+.tile__orig { position: absolute; top: 10px; right: 10px; width: 44px; height: 58px; border-radius: 8px; background: #fff; padding: 3px; box-shadow: 0 6px 16px -6px rgb(0 0 0 / .35); transition: transform 400ms var(--ease, ease); }
+.tile__orig img { width: 100%; height: 100%; object-fit: contain; }
+.tile__notes { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 12px; font-size: 13px; line-height: 1.35; color: #fff;
+  background: linear-gradient(transparent, rgb(20 14 8 / .78)); transform: translateY(101%); transition: transform 500ms var(--ease, ease); }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .tile__media > img:first-child, .tile:focus-visible .tile__media > img:first-child { transform: scale(1.06); }
+  .tile:hover .tile__notes, .tile:focus-visible .tile__notes { transform: none; }
+  .tile:hover .tile__orig { transform: rotate(-6deg) scale(1.08); }
+}
+@media (hover: none) { .tile__notes { transform: none; padding-top: 28px; font-size: 12px; } }
+.finder__row img { object-fit: cover; padding: 0; background: none; }
+
+/* scroll reveal */
+.rv { opacity: 0; translate: 0 34px; transition: opacity 800ms cubic-bezier(.2,.7,.2,1), translate 900ms cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 80ms); }
+.rv.in { opacity: 1; translate: 0 0; }
+.finder__rows > li { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; }
+.finder__rows > li:nth-child(2) { animation-delay: 60ms; } .finder__rows > li:nth-child(3) { animation-delay: 120ms; } .finder__rows > li:nth-child(4) { animation-delay: 180ms; } .finder__rows > li:nth-child(5) { animation-delay: 240ms; } .finder__rows > li:nth-child(6) { animation-delay: 300ms; }
+@keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+[data-parallax] { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; translate: none; transition: none; }
+  .float-ing img, .bottle3d__hand, .finder__rows > li { animation: none; }
+}
+
+/* perfume page viewer: photo or 3D */
+.viewer { position: relative; display: grid; gap: var(--s-4); width: 100%; }
+.viewer__pane { display: none; border-radius: var(--r-lg, 18px); overflow: hidden; aspect-ratio: 4 / 5; background: radial-gradient(ellipse 70% 70% at 50% 40%, #fbf6ec, #e3d7c2); }
+.viewer__pane.is-on { display: block; }
+.viewer__img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(.2,.7,.2,1); transform: scale(1.02) translate(var(--tx, 0px), var(--ty, 0px)); }
+.bottle3d--page { position: relative; width: 100%; height: 100%; }
+.viewer__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.viewer__bar .seg { background: var(--surface, #e8e4dc); box-shadow: none; }
+.viewer__orig { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
+.viewer__orig img { width: 44px; height: 58px; object-fit: contain; background: #fff; border-radius: 8px; padding: 3px; }

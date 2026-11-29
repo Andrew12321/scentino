@@ -141,3 +141,53 @@
   window.addEventListener('storage', e => { if (e.key === KEY) render(); });
   render();
 })();
+
+/* ===== v2: 3D loader, viewer tabs, reveals, parallax ===== */
+(function () {
+  var me = document.currentScript && document.currentScript.src || '';
+  var base = me.replace(/assets\/shop\.js.*$/, '');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load3d() { if (load3d.p) return load3d.p; return (load3d.p = import(base + 'assets/bottle3d.js')); }
+  var start = function () {
+    if (document.querySelector('[data-bottle3d]:not([data-lazy])')) load3d();
+    // viewer tabs on the perfume page
+    document.querySelectorAll('[data-viewer]').forEach(function (v) {
+      var tabs = v.querySelectorAll('[data-view]');
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+          v.querySelectorAll('[data-pane]').forEach(function (p) { p.classList.toggle('is-on', p.dataset.pane === t.dataset.view); });
+          if (t.dataset.view === '3d') load3d();
+        });
+      });
+      var img = v.querySelector('[data-tilt]');
+      if (img && !reduce && matchMedia('(hover: hover)').matches) {
+        var pane = img.parentElement;
+        pane.addEventListener('pointermove', function (e) { var r = pane.getBoundingClientRect(); img.style.setProperty('--tx', ((e.clientX - r.left) / r.width - .5) * -14 + 'px'); img.style.setProperty('--ty', ((e.clientY - r.top) / r.height - .5) * -14 + 'px'); });
+        pane.addEventListener('pointerleave', function () { img.style.setProperty('--tx', '0px'); img.style.setProperty('--ty', '0px'); });
+      }
+    });
+    // reveal on scroll, staggered inside each group
+    if (!reduce && 'IntersectionObserver' in window) {
+      var sel = 'main .section-head, main .grid > .tile, main .steps > li, main .faq__item, main .cum__pic, main .finder__form fieldset, main .catalog .tile, main .close__media, main .perfume__text > *, main .viewer';
+      var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.hero'); });
+      var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+      els.forEach(function (el) {
+        var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+        el.style.setProperty('--i', Math.min(sib, 6)); el.classList.add('rv'); io.observe(el);
+      });
+    }
+    // floating ingredients: drift with scroll and with the pointer
+    var floats = document.querySelectorAll('[data-depth]');
+    if (floats.length && !reduce) {
+      var stage = floats[0].closest('.hero__stage');
+      var tick = false;
+      var onScroll = function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; var y = window.scrollY; floats.forEach(function (f) { f.style.setProperty('--py', (-y * f.dataset.depth * .45) + 'px'); }); }); };
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      if (stage && matchMedia('(hover: hover)').matches) {
+        stage.addEventListener('pointermove', function (e) { var r = stage.getBoundingClientRect(); var dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5; floats.forEach(function (f) { f.style.setProperty('--mx', dx * -40 * f.dataset.depth + 'px'); f.style.setProperty('--my', dy * -30 * f.dataset.depth + 'px'); }); });
+      }
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
